@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AuroraScope — live space weather: NOAA solar wind, the planetary K-index, a Kp gauge, and an aurora-probability index with an animated aurora curtain." />
+    <title>AuroraScope — live space weather</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <canvas id="curtain" class="curtain" aria-hidden="true"></canvas>
+
+    <header class="masthead">
+      <div class="title">
+        <h1>AuroraScope</h1>
+        <p class="tagline">Live space weather · NOAA SWPC</p>
+      </div>
+      <div class="controls" role="group" aria-label="Display controls">
+        <span id="status-badge" class="status-badge" data-state="connecting" role="img" aria-label="Connection status: Connecting…">Connecting…</span>
+        <button id="pause-btn" type="button" aria-pressed="false">Pause aurora</button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <h2 class="visually-hidden">Current space weather</h2>
+      <p id="live-region" class="visually-hidden" role="status"></p>
+      <p id="conn-live-region" class="visually-hidden" role="status"></p>
+
+      <section class="hero panel" aria-labelledby="kp-h">
+        <h3 id="kp-h" class="visually-hidden">Planetary K-index</h3>
+        <canvas id="kp-gauge" class="gauge" aria-hidden="true"></canvas>
+        <dl class="hero-readout">
+          <div><dt>Kp index</dt><dd id="kp-val">—</dd></div>
+          <div><dt>Storm level</dt><dd id="storm" data-level="g0">—</dd></div>
+          <div><dt>Aurora chance</dt><dd id="aurora-index">—</dd></div>
+          <div><dt>Visible from</dt><dd id="view-lat">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="metrics panel" aria-labelledby="sw-h">
+        <h3 id="sw-h">Solar wind</h3>
+        <dl class="grid">
+          <div><dt>Speed</dt><dd id="wind-speed">—</dd></div>
+          <div><dt>Density</dt><dd id="wind-density">—</dd></div>
+          <div><dt>IMF Bz</dt><dd id="imf-bz">—</dd></div>
+          <div><dt>IMF Bt</dt><dd id="imf-bt">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="charts panel" aria-labelledby="ch-h">
+        <h3 id="ch-h">Two-hour trend</h3>
+        <figure aria-labelledby="bz-cap" aria-describedby="bz-summary">
+          <figcaption id="bz-cap">IMF Bz (nT) — southward (negative) drives aurora</figcaption>
+          <canvas id="bz-spark" class="spark" aria-hidden="true"></canvas>
+          <p id="bz-summary" class="visually-hidden"></p>
+        </figure>
+        <figure aria-labelledby="speed-cap" aria-describedby="speed-summary">
+          <figcaption id="speed-cap">Solar wind speed (km/s)</figcaption>
+          <canvas id="speed-spark" class="spark" aria-hidden="true"></canvas>
+          <p id="speed-summary" class="visually-hidden"></p>
+        </figure>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

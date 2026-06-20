@@ -1,0 +1,18 @@
+{
+  "name": "aurorascope",
+  "version": "0.1.0",
+  "description": "Live space-weather visualizer — streams NOAA SWPC solar wind and the planetary K-index, renders a Kp gauge, aurora-probability index, and an animated aurora curtain. No API key.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0",
+    "vitest": "^1.5.0"
+  }
+}
